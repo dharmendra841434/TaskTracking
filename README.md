@@ -46,7 +46,7 @@ A comprehensive task management application built with React, Redux, and Tailwin
 1. **Clone the repository**
 
 ```bash
-git clone <your-repo-url>
+git clone https://github.com/dharmendra841434/TaskTracking.git
 cd TaskTracker
 ```
 
@@ -67,28 +67,6 @@ npm run dev
 ```bash
 npm run build
 ```
-
-## 🚀 Deployment on Vercel
-
-1. Push your code to a GitHub repository
-
-2. Go to [Vercel](https://vercel.com) and sign in
-
-3. Click "New Project" and import your GitHub repository
-
-4. Configure the project:
-
-   - **Framework Preset**: Vite
-   - **Build Command**: `npm run build`
-   - **Output Directory**: `dist`
-
-5. Click "Deploy" and wait for the build to complete
-
-6. Your app will be live at `https://your-project-name.vercel.app`
-
-### Environment Variables (if needed)
-
-No environment variables are required for this application.
 
 ## 📖 Usage Guide
 
@@ -227,14 +205,6 @@ This project is open source and available under the [MIT License](LICENSE).
 - **Repository**: [Add your GitHub URL here]
 - **Issues**: [Add your GitHub Issues URL here]
 
-## 📧 Contact
 
-For questions or feedback, please reach out:
-
-- **Developer**: [Your Name]
-- **Email**: [Your Email]
-- **GitHub**: [Your GitHub Profile]
-
----
 
 Made with ❤️ using React, Redux, and TailwindCSS
