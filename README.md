@@ -201,9 +201,8 @@ This project is open source and available under the [MIT License](LICENSE).
 
 ## 🔗 Links
 
-- **Live Demo**: [Add your Vercel URL here]
-- **Repository**: [Add your GitHub URL here]
-- **Issues**: [Add your GitHub Issues URL here]
+- **Live url**: https://task-tracking-one.vercel.app/
+- **Repository**: https://github.com/dharmendra841434/TaskTracking.git
 
 
 
