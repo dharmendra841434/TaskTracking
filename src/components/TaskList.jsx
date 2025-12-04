@@ -3,13 +3,16 @@ import { useSelector, useDispatch } from "react-redux";
 import { DragDropContext, Droppable } from "@hello-pangea/dnd";
 import { reorderTasks } from "../store/taskSlice";
 import TaskItem from "./TaskItem";
-import { Plus, Search } from "lucide-react";
+import { Plus, Search, Share2 } from "lucide-react";
 import TaskModal from "./TaskModal";
+import UndoRedoControls from "./UndoRedoControls";
+import ShareModal from "./ShareModal";
 
 const TaskList = ({ filter }) => {
-  const tasks = useSelector((state) => state.tasks.tasks);
+  const tasks = useSelector((state) => state.tasks.present.tasks);
   const dispatch = useDispatch();
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [isShareModalOpen, setIsShareModalOpen] = useState(false);
   const [editingTask, setEditingTask] = useState(null);
   const [searchQuery, setSearchQuery] = useState("");
 
@@ -61,7 +64,18 @@ const TaskList = ({ filter }) => {
             : "Completed Tasks"}
         </h2>
 
-        <div className="flex gap-2 w-full md:w-auto">
+        <div className="flex gap-2 w-full md:w-auto items-center flex-wrap">
+          <UndoRedoControls />
+
+          <button
+            onClick={() => setIsShareModalOpen(true)}
+            className="p-2 rounded-lg text-gray-700 hover:bg-gray-200 transition-colors"
+            title="Share tasks"
+            aria-label="Share tasks"
+          >
+            <Share2 className="w-5 h-5" />
+          </button>
+
           <div className="relative flex-1 md:flex-none">
             <Search className="w-5 h-5 absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400" />
             <input
@@ -70,12 +84,14 @@ const TaskList = ({ filter }) => {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               className="pl-10 pr-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none w-full md:w-64"
+              aria-label="Search tasks"
             />
           </div>
 
           <button
             onClick={() => setIsModalOpen(true)}
             className="flex items-center justify-center gap-2 bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors shrink-0"
+            aria-label="Add new task"
           >
             <Plus className="w-5 h-5" />
             <span className="hidden sm:inline">Add Task</span>
@@ -90,6 +106,8 @@ const TaskList = ({ filter }) => {
               {...provided.droppableProps}
               ref={provided.innerRef}
               className="space-y-3 flex-1 overflow-y-auto px-4 pb-4 md:px-8 md:pb-8"
+              role="list"
+              aria-label="Task list"
             >
               {filteredTasks.length === 0 ? (
                 <div className="text-center py-12 text-gray-500">
@@ -118,6 +136,11 @@ const TaskList = ({ filter }) => {
           taskToEdit={editingTask}
         />
       )}
+
+      <ShareModal
+        isOpen={isShareModalOpen}
+        onClose={() => setIsShareModalOpen(false)}
+      />
     </div>
   );
 };

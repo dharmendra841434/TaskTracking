@@ -1,20 +1,32 @@
 import React from "react";
-import { LayoutDashboard, CheckCircle, Circle, List } from "lucide-react";
+import {
+  LayoutDashboard,
+  CheckCircle,
+  Circle,
+  List,
+  BarChart3,
+} from "lucide-react";
+import ExportImport from "./ExportImport";
 
-const Sidebar = ({ filter, setFilter }) => {
+const Sidebar = ({ filter, setFilter, isOpen = false }) => {
   const navItems = [
+    { id: "dashboard", label: "Dashboard", icon: BarChart3 },
     { id: "all", label: "All Tasks", icon: LayoutDashboard },
     { id: "active", label: "Active", icon: Circle },
     { id: "completed", label: "Completed", icon: CheckCircle },
   ];
 
   return (
-    <div className="w-64 bg-gray-900 text-white h-screen p-4 hidden md:block">
+    <div
+      className={`w-64 bg-gray-900 text-white h-screen p-4  md:block flex flex-col ${
+        isOpen ? "block" : "hidden"
+      }`}
+    >
       <div className="flex items-center gap-2 mb-8 px-2">
         <List className="w-8 h-8 text-blue-500" />
         <h1 className="text-xl font-bold">TaskTracker</h1>
       </div>
-      <nav>
+      <nav className="flex-1">
         {navItems.map((item) => (
           <button
             key={item.id}
@@ -30,6 +42,10 @@ const Sidebar = ({ filter, setFilter }) => {
           </button>
         ))}
       </nav>
+
+      <div className="border-t border-gray-800 pt-4">
+        <ExportImport />
+      </div>
     </div>
   );
 };
